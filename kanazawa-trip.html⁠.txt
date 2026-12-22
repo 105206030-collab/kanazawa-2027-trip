@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 金澤・能登冬季之旅 旅遊手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-ice: #EEF5FB;
+      --card-bg: #FFFFFF;
+      --primary-blue: #4E7DA6;
+      --soft-blue: #89B0D2;
+      --dark-blue: #2F4F6F;
+      --accent-warm: #E9B872;
+      --accent-coral: #E08E79;
+      --text-main: #3A4754;
+      --text-muted: #6C7D8E;
+      --border-sketch: #B8CFE0;
+      --shadow-soft: 0 6px 18px rgba(78, 125, 166, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#D8E7F3 1.2px, transparent 1.2px),
+        radial-gradient(#E8F1F8 1.2px, var(--bg-cream) 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #DDECF7 0%, #F4F9FD 60%, #FFFDF7 100%);
+      border-bottom: 2.5px dashed var(--soft-blue);
+      padding: 20px 18px 18px;
+      text-align: center;
+      position: relative;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 4px 14px rgba(78, 125, 166, 0.08);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-blue);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 6px;
+      font-size: 1.48rem;
+      color: var(--dark-blue);
+      letter-spacing: 1px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--border-sketch);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Section Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hand-drawn Rounded Card */
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-sketch);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #E1ECF4;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-ice);
+      color: var(--primary-blue);
+      border: 1px solid #CBE0F0;
+    }
+
+    .pill.warn {
+      background: #FFF6E8;
+      color: #B37728;
+      border-color: #F2D7A8;
+    }
+
+    .pill.hotel {
+      background: #FCEEEB;
+      color: #B85D49;
+      border-color: #F3CFC6;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #EFF6FC;
+      border: 1.5px solid var(--soft-blue);
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .map-btn:active {
+      transform: scale(0.96);
+      background: var(--soft-blue);
+      color: #fff;
+    }
+
+    /* Info rows */
+    .train-box {
+      background: var(--bg-ice);
+      border: 1.5px dashed var(--soft-blue);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .train-route {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--dark-blue);
+      font-size: 1.02rem;
+      margin: 6px 0;
+    }
+    .train-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hotel-card-inner {
+      border-left: 4px solid var(--accent-warm);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+    .hotel-card-inner:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Checklist memo */
+    .memo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #E8EFF5;
+      font-size: 0.9rem;
+    }
+    .memo-item:last-child {
+      border-bottom: none;
+    }
+    .memo-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary-blue);
+    }
+
+    /* Day Tabs */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .day-tab {
+      background: #fff;
+      border: 2px solid var(--border-sketch);
+      border-radius: 16px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(78, 125, 166, 0.08);
+    }
+    .day-tab .d-num {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      display: block;
+    }
+    .day-tab .d-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .day-tab.active {
+      background: var(--primary-blue);
+      border-color: var(--dark-blue);
+      transform: translateY(-2px);
+    }
+    .day-tab.active .d-num,
+    .day-tab.active .d-date {
+      color: #fff;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-left: 3px dashed var(--soft-blue);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 14px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--primary-blue);
+    }
+    .tl-card {
+      background: #fff;
+      border: 2px solid var(--border-sketch);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(78, 125, 166, 0.08);
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .tl-time {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 0.92rem;
+      background: var(--bg-ice);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .tl-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 4px 0;
+    }
+    .tl-desc {
+      font-size: 0.87rem;
+      color: var(--text-main);
+      margin: 4px 0 0;
+    }
+
+    /* Forms (Expense & Packing) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+    input, select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-sketch);
+      border-radius: 12px;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary-blue);
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary-blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(78, 125, 166, 0.25);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .summary-box {
+      background: var(--bg-ice);
+      border: 1.5px solid #CBE0F0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .summary-box .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .summary-box .val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-top: 2px;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1.5px dashed #E5EEF5;
+      gap: 8px;
+    }
+    .list-row:last-child {
+      border-bottom: none;
+    }
+    .btn-del {
+      background: #FCECE9;
+      color: #C25E4A;
+      border: 1px solid #F2C9C0;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-edit {
+      background: #EEF5FB;
+      color: var(--primary-blue);
+      border: 1px solid #CBE0F0;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Packing Item */
+    .pack-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--bg-cream);
+      border: 1.5px solid #E1ECF4;
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+    .pack-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .pack-left input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary-blue);
+    }
+    .pack-left.checked span {
+      text-decoration: line-through;
+      color: #96A6B5;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #E8F0F6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--soft-blue), var(--primary-blue));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--border-sketch);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      box-shadow: 0 -4px 16px rgba(78, 125, 166, 0.1);
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 0;
+      border-radius: 12px;
+    }
+    .nav-btn .icon {
+      font-size: 1.25rem;
+    }
+    .nav-btn.active {
+      color: var(--primary-blue);
+      background: var(--bg-ice);
+    }
+
+    .notice-bar {
+      background: #FFF9EC;
+      border: 1.5px dashed var(--accent-warm);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #8C6226;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-badge">❄️ 2027 WINTER TRIP</div>
+    <h1>金澤・能登 4天3夜手冊</h1>
+    <div class="hero-meta">
+      <span>📅 2/11（四）– 2/14（日）</span>
+      <span>👥 4人同行</span>
+      <span>🚄 東京出發</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Page 1: 天氣・交通・住宿 -->
+    <section id="page-info" class="page active">
+      <div class="card">
+        <h2 class="card-title">❄️ 2月天氣與穿搭提醒</h2>
+        <p style="font-size: 0.9rem; margin: 0 0 8px;">
+          2 月的金澤與能登半島正值冬季（常有降雪或濕冷雨雪），海邊風勢較強，建議採<strong>洋蔥式穿搭</strong>：發熱衣＋毛衣＋防風防水羽絨外套，搭配防滑保暖靴子、手套與圍巾。
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="pill">🧤 防風保暖</span>
+          <span class="pill">🥾 防滑鞋底</span>
+          <span class="pill">☂️ 透明折疊傘</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🚄 去回程北陸新幹線</h2>
+        <div class="train-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill">去程 2/11（四）</span>
+            <span class="pill warn">1/11 10:00 JST 開搶</span>
+          </div>
+          <div class="train-route">
+            <span>東京站 08:33</span>
+            <span>⟶</span>
+            <span>金澤站 11:07</span>
+          </div>
+          <div class="train-time">北陸新幹線 Kagayaki 525 號（全車指定席）</div>
+        </div>
+
+        <div class="train-box" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill">回程 2/14（日）</span>
+            <span class="pill warn">1/14 10:00 JST 開搶</span>
+          </div>
+          <div class="train-route">
+            <span>金澤站 15:30</span>
+            <span>⟶</span>
+            <span>東京站</span>
+          </div>
+          <div class="train-time">北陸新幹線 Kagayaki 號（建議使用 えきねっと 新幹線eチケット 省 ¥200／人）</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🏨 住宿資訊</h2>
+
+        <div class="hotel-card-inner">
+          <span class="pill hotel">Day 1｜2/11（四）</span>
+          <div style="font-size:1.05rem; font-weight:700; color:var(--dark-blue); margin-top:4px;">TAOYA 和倉</div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">
+            • Check-in 15:00 ｜ Check-out 11:00<br>
+            • 海景溫泉泡湯、飯店自助晚餐與早餐<br>
+            • ⚠️ 需預約 2/12 11:00 前往和倉溫泉站之接駁車（約 10 分鐘）
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=TAOYA+和倉" target="_blank">📍 開啟 Google Maps 導航</a>
+        </div>
+
+        <div class="hotel-card-inner" style="border-left-color: var(--primary-blue);">
+          <span class="pill">Day 2–3｜2/12（五）– 2/14（日）</span>
+          <div style="font-size:1.05rem; font-weight:700; color:var(--dark-blue); margin-top:4px;">Minn Kanazawa</div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">
+            • 2/12 約 20:10 後至金澤站領取大行李再前往 Check-in<br>
+            • 連住兩晚，適合四人團體入住
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Minn+Kanazawa" target="_blank">📍 開啟 Google Maps 導航</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📝 行前搶票與預約備忘</h2>
+        <div id="memo-list">
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m1">
+            <span><strong>1/11（一）10:00 JST：</strong>搶購 2/11 去程新幹線 Kagayaki 525 號（建國紀念之日假日）</span>
+          </label>
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m2">
+            <span><strong>1/14（四）10:00 JST：</strong>搶購 2/14 回程新幹線 Kagayaki（15:30 出發）</span>
+          </label>
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m3">
+            <span>預約 <strong>TAOYA 和倉</strong> 2/12 11:00 送至和倉溫泉站的接駁車</span>
+          </label>
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m4">
+            <span>確認並預約 <strong>2/12 17:45 能登方面特急巴士</strong>（能登里山機場 → 金澤站西口）</span>
+          </label>
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m5">
+            <span>出發前 2～3 週預約 <strong>2/12 穴水牡蠣餐廳</strong>（4人座位，2月為旺季）</span>
+          </label>
+          <label class="memo-item">
+            <input type="checkbox" data-memo="m6">
+            <span>準備現金（<strong>能登鐵道</strong> 現場購票約 ¥590／人，免預約）</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: 每日行程 -->
+    <section id="page-itinerary" class="page">
+      <div class="day-tabs">
+        <div class="day-tab active" onclick="selectDay(1)">
+          <span class="d-num">Day 1</span>
+          <span class="d-date">2/11 (四)</span>
+        </div>
+        <div class="day-tab" onclick="selectDay(2)">
+          <span class="d-num">Day 2</span>
+          <span class="d-date">2/12 (五)</span>
+        </div>
+        <div class="day-tab" onclick="selectDay(3)">
+          <span class="d-num">Day 3</span>
+          <span class="d-date">2/13 (六)</span>
+        </div>
+        <div class="day-tab" onclick="selectDay(4)">
+          <span class="d-num">Day 4</span>
+          <span class="d-date">2/14 (日)</span>
+        </div>
+      </div>
+
+      <div id="day-header" class="card" style="padding: 12px 16px; background: var(--bg-ice); border-style: dashed;"></div>
+      <div id="timeline-container" class="timeline"></div>
+    </section>
+
+    <!-- Page 3: 記帳 -->
+    <section id="page-budget" class="page">
+      <div class="notice-bar">
+        💡 資料目前自動儲存在您的裝置中。若需 4 位旅伴即時跨手機共編，後續可串接雲端資料庫（如 Firebase）。
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">💰 花費總計</h2>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">日幣總計 (JPY)</div>
+            <div class="val" id="total-jpy">¥0</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">台幣總計 (TWD)</div>
+            <div class="val" id="total-twd">NT$0</div>
+          </div>
+        </div>
+        <div id="payer-summary" style="font-size: 0.84rem; color: var(--text-muted); text-align:center;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">➕ 新增一筆花費</h2>
+        <form id="expense-form" class="form-grid">
+          <div class="form-group">
+            <label>日期</label>
+            <input type="date" id="exp-date" value="2027-02-11" required />
+          </div>
+          <div class="form-group">
+            <label>分類</label>
+            <select id="exp-cat">
+              <option value="餐飲">🍽️ 餐飲</option>
+              <option value="交通">🚄 交通</option>
+              <option value="住宿">🏨 住宿</option>
+              <option value="門票">🎫 門票</option>
+              <option value="伴手禮">🎁 伴手禮</option>
+              <option value="其他">✨ 其他</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>項目名稱</label>
+            <input type="text" id="exp-title" placeholder="例如：穴水炭烤牡蠣午餐" required />
+          </div>
+          <div class="form-group">
+            <label>金額</label>
+            <input type="number" id="exp-amount" placeholder="0" min="1" step="any" required />
+          </div>
+          <div class="form-group">
+            <label>幣別</label>
+            <select id="exp-currency">
+              <option value="JPY">JPY (¥)</option>
+              <option value="TWD">TWD (NT$)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>誰付款</label>
+            <input type="text" id="exp-payer" placeholder="輸入付款人姓名（例如：我 / 旅伴A）" required />
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn-primary">儲存這筆花費</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🧾 花費明細</h2>
+        <div id="expense-list">
+          <div style="text-align:center; color:var(--text-muted); font-size:0.88rem; padding:12px;">目前還沒有花費紀錄唷～</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: 行李準備 -->
+    <section id="page-packing" class="page">
+      <div class="card">
+        <h2 class="card-title">🧳 打包進度 <span id="pack-percent" class="pill" style="margin-left:auto;">0%</span></h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="pack-bar"></div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: 1fr auto; margin-bottom:0;">
+          <input type="text" id="pack-input" placeholder="新增要帶的物品..." />
+          <button class="btn-primary" style="width:auto; padding:0 18px;" onclick="addPackingItem()">新增</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📋 行李清單</h2>
+        <div id="packing-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchPage('info', this)">
+      <span class="icon">🚄</span>
+      <span>天氣交通</span>
+    </button>
+    <button class="nav-btn" onclick="switchPage('itinerary', this)">
+      <span class="icon">📅</span>
+      <span>每日行程</span>
+    </button>
+    <button class="nav-btn" onclick="switchPage('budget', this)">
+      <span class="icon">💰</span>
+      <span>記帳分帳</span>
+    </button>
+    <button class="nav-btn" onclick="switchPage('packing', this)">
+      <span class="icon">🧳</span>
+      <span>行李準備</span>
+    </button>
+  </nav>
+
+  <script>
+    // Itinerary Data
+    const itineraryData = {
+      1: {
+        title: "Day 1｜2/11（四）東京 → 金澤 → 和倉溫泉",
+        stay: "🏨 住宿：TAOYA 和倉",
+        items: [
+          {
+            time: "08:33 – 11:07",
+            mode: "🚄 北陸新幹線",
+            title: "Kagayaki 525 號（東京站 → 金澤站）",
+            desc: "全車指定席，搭乘新幹線前往金澤。",
+            map: "金澤站"
+          },
+          {
+            time: "11:10 – 12:40",
+            mode: "🚶 步行・用餐",
+            title: "金澤站寄放行李＋百番街 Anto 午餐",
+            desc: "將大行李寄放在金澤站寄物櫃（僅帶 1 天過夜輕裝前往能登）。午餐於站內「百番街 Anto」享用海鮮丼或金澤關東煮。",
+            map: "金沢百番街 あんと"
+          },
+          {
+            time: "12:57 – 13:55",
+            mode: "🚆 特急列車",
+            title: "能登篝火號（金澤站 → 和倉溫泉站）",
+            desc: "搭乘特急列車前往和倉溫泉。",
+            map: "和倉溫泉站"
+          },
+          {
+            time: "15:00",
+            mode: "🏨 Check-in",
+            title: "入住 TAOYA 和倉",
+            desc: "辦理入住、享受海景溫泉泡湯與飯店自助晚餐。",
+            map: "TAOYA 和倉"
+          }
+        ]
+      },
+      2: {
+        title: "Day 2｜2/12（五）和倉 → 穴水牡蠣 → 能登機場 → 金澤",
+        stay: "🏨 住宿：Minn Kanazawa",
+        items: [
+          {
+            time: "08:00 – 11:00",
+            mode: "♨️ 飯店時光",
+            title: "TAOYA 和倉 早餐與早湯",
+            desc: "睡到自然醒，享用飯店早餐與晨間溫泉。",
+            map: "TAOYA 和倉"
+          },
+          {
+            time: "11:00",
+            mode: "🚐 接駁車",
+            title: "Check-out → 前往和倉溫泉站",
+            desc: "搭乘飯店接駁車（車程約 10 分鐘，記得提前預約）。",
+            map: "和倉溫泉站"
+          },
+          {
+            time: "11:30 – 11:55",
+            mode: "🚃 能登鐵道",
+            title: "和倉溫泉站 → 穴水站（普通列車）",
+            desc: "沿七尾灣欣賞海景。免預約，需準備現金購票（約 ¥590／人）；出發前依 2027 冬季時刻表微調班次。",
+            map: "穴水站"
+          },
+          {
+            time: "12:00 – 15:30",
+            mode: "🦪 美食・步行",
+            title: "穴水慢遊（冬季炭烤牡蠣午餐＋海邊散步）",
+            desc: "品嚐當季肥美炭烤能登牡蠣、牡蠣釜飯（建議提前 2～3 週訂位）。飯後至海邊欣賞傳統捕魚木架「ボラ待ちやぐら」或車站周邊咖啡廳休息。",
+            map: "ボラ待ちやぐら"
+          },
+          {
+            time: "15:35 – 16:00",
+            mode: "🚕 計程車",
+            title: "穴水 → 能登里山機場",
+            desc: "搭乘計程車直達能登里山機場（車程約 15～20 分鐘）。",
+            map: "能登里山機場"
+          },
+          {
+            time: "16:00 – 17:25",
+            mode: "🚶 景點參觀",
+            title: "Pokémon 能登里山機場",
+            desc: "逛限定商店、打卡拍照、展望台看景。",
+            map: "能登里山機場"
+          },
+          {
+            time: "17:45 – 20:10",
+            mode: "🚌 特急巴士",
+            title: "能登方面特急巴士（機場 → 金澤站西口）",
+            desc: "需事先確認並預約座位。",
+            map: "金澤站西口"
+          },
+          {
+            time: "20:10 以後",
+            mode: "🚶 領行李・入住",
+            title: "金澤站領取大行李 → Minn Kanazawa",
+            desc: "領取寄放的大行李後前往飯店辦理 Check-in。",
+            map: "Minn Kanazawa"
+          }
+        ]
+      },
+      3: {
+        title: "Day 3｜2/13（六）金澤經典景點＋夜間點燈",
+        stay: "🏨 住宿：Minn Kanazawa",
+        items: [
+          {
+            time: "09:00",
+            mode: "🚌 巴士／計程車",
+            title: "長町武家屋敷跡",
+            desc: "漫步古道、欣賞冬季雪吊與土牆薦掛。",
+            map: "長町武家屋敷跡"
+          },
+          {
+            time: "10:30",
+            mode: "🚶 步行",
+            title: "金澤 21 世紀美術館",
+            desc: "現代藝術與經典泳池打卡；午餐可於周邊享用。",
+            map: "金澤21世紀美術館"
+          },
+          {
+            time: "13:40",
+            mode: "🚶 步行",
+            title: "金澤城公園",
+            desc: "古城散策、石川門。",
+            map: "金澤城公園"
+          },
+          {
+            time: "15:05",
+            mode: "🚶 步行",
+            title: "兼六園（日間）",
+            desc: "日本三大名園之一，欣賞壯觀的冬季雪吊景觀。",
+            map: "兼六園"
+          },
+          {
+            time: "18:00",
+            mode: "✨ 夜間限定",
+            title: "兼六園・金澤城夜間點燈",
+            desc: "冬季限定夢幻光影，夜晚氣溫低請注意保暖。",
+            map: "兼六園"
+          }
+        ]
+      },
+      4: {
+        title: "Day 4｜2/14（日）近江町市場 → 茶屋街 → 返回東京",
+        stay: "🏠 返回東京",
+        items: [
+          {
+            time: "09:10",
+            mode: "🚌 巴士／步行",
+            title: "近江町市場",
+            desc: "享用豪華海鮮早餐與市場漫步採買。",
+            map: "近江町市場"
+          },
+          {
+            time: "11:05",
+            mode: "🚶 步行／巴士",
+            title: "主計町茶屋街",
+            desc: "沿淺野川散步、感受古都風情。",
+            map: "主計町茶屋街"
+          },
+          {
+            time: "11:45",
+            mode: "🚶 步行",
+            title: "東茶屋街",
+            desc: "紅殼格子老街、茶屋體驗、金箔冰淇淋與伴手禮採買。",
+            map: "東茶屋街"
+          },
+          {
+            time: "15:30",
+            mode: "🚄 北陸新幹線",
+            title: "金澤站 → 東京站（Kagayaki 號）",
+            desc: "滿載而歸返回東京。",
+            map: "金澤站"
+          }
+        ]
+      }
+    };
+
+    // Navigation
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Itinerary Render
+    function selectDay(day) {
+      document.querySelectorAll('.day-tab').forEach((t, idx) => {
+        t.classList.toggle('active', idx + 1 === day);
+      });
+      const data = itineraryData[day];
+      document.getElementById('day-header').innerHTML = `
+        <div style="font-weight:700; color:var(--dark-blue); font-size:0.98rem;">${data.title}</div>
+        <div style="font-size:0.84rem; color:var(--primary-blue); margin-top:4px;">${data.stay}</div>
+      `;
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = data.items.map(item => `
+        <div class="tl-item">
+          <div class="tl-card">
+            <div class="tl-head">
+              <span class="tl-time">${item.time}</span>
+              <span class="pill">${item.mode}</span>
+            </div>
+            <div class="tl-title">${item.title}</div>
+            <div class="tl-desc">${item.desc}</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}" target="_blank">📍 Google Maps 導航</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Memo Persistence
+    const savedMemos = JSON.parse(localStorage.getItem('kz_memos') || '{}');
+    document.querySelectorAll('[data-memo]').forEach(cb => {
+      cb.checked = !!savedMemos[cb.dataset.memo];
+      cb.addEventListener('change', () => {
+        savedMemos[cb.dataset.memo] = cb.checked;
+        localStorage.setItem('kz_memos', JSON.stringify(savedMemos));
+      });
+    });
+
+    // Budget App
+    let expenses = JSON.parse(localStorage.getItem('kz_expenses') || '[]');
+
+    function renderExpenses() {
+      const list = document.getElementById('expense-list');
+      let sumJPY = 0, sumTWD = 0;
+      const byPayer = {};
+
+      expenses.forEach(e => {
+        const amt = Number(e.amount);
+        if (e.currency === 'JPY') sumJPY += amt;
+        else sumTWD += amt;
+        if (!byPayer[e.payer]) byPayer[e.payer] = { JPY: 0, TWD: 0 };
+        byPayer[e.payer][e.currency] += amt;
+      });
+
+      document.getElementById('total-jpy').textContent = '¥' + sumJPY.toLocaleString();
+      document.getElementById('total-twd').textContent = 'NT$' + sumTWD.toLocaleString();
+
+      const payerParts = Object.entries(byPayer).map(([name, vals]) => {
+        const arr = [];
+        if (vals.JPY > 0) arr.push('¥' + vals.JPY.toLocaleString());
+        if (vals.TWD > 0) arr.push('NT$' + vals.TWD.toLocaleString());
+        return `${name}: ${arr.join(' / ')}`;
+      });
+      document.getElementById('payer-summary').textContent = payerParts.length ? '付款小計｜' + payerParts.join('　') : '';
+
+      if (expenses.length === 0) {
+        list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.88rem; padding:12px;">目前還沒有花費紀錄唷～</div>`;
+        return;
+      }
+
+      list.innerHTML = expenses.map((e, i) => `
+        <div class="list-row">
+          <div>
+            <div style="font-weight:700; color:var(--dark-blue); font-size:0.94rem;">${e.title} <span class="pill" style="font-size:0.7rem;">${e.category}</span></div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${e.date} ｜ 付款人：${e.payer}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700; color:var(--primary-blue);">${e.currency === 'JPY' ? '¥' : 'NT$'}${Number(e.amount).toLocaleString()}</div>
+            <button class="btn-del" onclick="deleteExpense(${i})">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('expense-form').addEventListener('submit', e => {
+      e.preventDefault();
+      expenses.unshift({
+        date: document.getElementById('exp-date').value,
+        category: document.getElementById('exp-cat').value,
+        title: document.getElementById('exp-title').value.trim(),
+        amount: document.getElementById('exp-amount').value,
+        currency: document.getElementById('exp-currency').value,
+        payer: document.getElementById('exp-payer').value.trim()
+      });
+      localStorage.setItem('kz_expenses', JSON.stringify(expenses));
+      document.getElementById('exp-title').value = '';
+      document.getElementById('exp-amount').value = '';
+      renderExpenses();
+    });
+
+    function deleteExpense(idx) {
+      if (confirm('確定要刪除這筆花費嗎？')) {
+        expenses.splice(idx, 1);
+        localStorage.setItem('kz_expenses', JSON.stringify(expenses));
+        renderExpenses();
+      }
+    }
+
+    // Packing List App
+    const defaultPacking = [
+      { text: "1 天過夜輕裝袋（Day 1 去和倉溫泉用）", done: false },
+      { text: "日幣現金（能登鐵道 ¥590／人現場購票）", done: false },
+      { text: "護照 / 在留卡 / 身分證件", done: false },
+      { text: "防風防水羽絨外套、發熱衣、毛衣", done: false },
+      { text: "防滑保暖靴子、手套、圍巾、毛帽", done: false },
+      { text: "透明折疊傘（金澤冬季常有雨雪）", done: false },
+      { text: "暖暖包、保濕乳液與護唇膏", done: false },
+      { text: "行動電源、充電線", done: false }
+    ];
+    let packingItems = JSON.parse(localStorage.getItem('kz_packing') || 'null') || defaultPacking;
+
+    function renderPacking() {
+      const container = document.getElementById('packing-list');
+      const doneCount = packingItems.filter(i => i.done).length;
+      const pct = packingItems.length ? Math.round((doneCount / packingItems.length) * 100) : 0;
+      document.getElementById('pack-percent').textContent = `${doneCount}/${packingItems.length} (${pct}%)`;
+      document.getElementById('pack-bar').style.width = pct + '%';
+
+      container.innerHTML = packingItems.map((item, idx) => `
+        <div class="pack-item">
+          <div class="pack-left ${item.done ? 'checked' : ''}" onclick="togglePacking(${idx})">
+            <input type="checkbox" ${item.done ? 'checked' : ''} />
+            <span>${item.text}</span>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn-edit" onclick="editPacking(${idx})">編輯</button>
+            <button class="btn-del" onclick="deletePacking(${idx})">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPackingItem() {
+      const input = document.getElementById('pack-input');
+      const text = input.value.trim();
+      if (!text) return;
+      packingItems.push({ text, done: false });
+      input.value = '';
+      savePacking();
+    }
+
+    function togglePacking(idx) {
+      packingItems[idx].done = !packingItems[idx].done;
+      savePacking();
+    }
+
+    function editPacking(idx) {
+      const next = prompt('修改項目名稱：', packingItems[idx].text);
+      if (next !== null && next.trim() !== '') {
+        packingItems[idx].text = next.trim();
+        savePacking();
+      }
+    }
+
+    function deletePacking(idx) {
+      packingItems.splice(idx, 1);
+      savePacking();
+    }
+
+    function savePacking() {
+      localStorage.setItem('kz_packing', JSON.stringify(packingItems));
+      renderPacking();
+    }
+
+    // Init
+    selectDay(1);
+    renderExpenses();
+    renderPacking();
+  </script>
+</body>
+</html>
